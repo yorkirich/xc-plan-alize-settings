@@ -1,0 +1,846 @@
+{
+  "appSettings": {
+    "appName": "PG Plan-Alize",
+    "trimAirspeed": 37,
+    "planAccelerator": 77,
+    "initialOverlayOpacity": 0.5,
+    "routeVisualMode": 0,
+    "railStationAmberThreshold": 10000,
+    "displayRailStations": false,
+    "defaultCountry": "UK",
+    "airspaceFileRetention": 30,
+    "triangleAssistantDistance": "100",
+    "triangleSpeedFactor": 80,
+    "overlayTransition": "block",
+    "maxVerticalSpeedThreshold": 50,
+    "airspaceVerticalToleranceM": 30.48,
+    "airspaceVerticalToleranceDownM": 0,
+    "maxSimultaneousReplay": 10,
+    "maxCacheSize": 25,
+    "swTileCacheMaxEntries": 300,
+    "weatherCacheAgeThresholdSeconds": 3600,
+    "lowAltitudeThresholdM": 100,
+    "windAmberThreshold": 20,
+    "windRedThreshold": 30,
+    "currentUnits": {
+      "distance": "km",
+      "speed": "kmh",
+      "altitude": "ft",
+      "vario": "ms",
+      "wind": "kmh"
+    },
+    "airspace": {
+      "hideThreshold": 5000,
+      "filterThreshold": 20000,
+      "fillOpacityDefault": 0.4,
+      "fillColour": "#ff0000",
+      "filterSettings": {
+        "types": {
+          "ATZ":    { "display": true,  "infringement": true  },
+          "CTA":    { "display": true,  "infringement": true  },
+          "CTR":    { "display": true,  "infringement": true  },
+          "D":      { "display": true,  "infringement": true  },
+          "D_OTHER":{ "display": true,  "infringement": true  },
+          "OTHER":  { "display": false, "infringement": false },
+          "P":      { "display": true,  "infringement": true  },
+          "R":      { "display": true,  "infringement": true  },
+          "TMA":    { "display": true,  "infringement": true  }
+        },
+        "classes": {
+          "A":   { "display": true,  "infringement": true  },
+          "C":   { "display": true,  "infringement": true  },
+          "D":   { "display": true,  "infringement": true  },
+          "E":   { "display": true,  "infringement": true  },
+          "G":   { "display": true,  "infringement": true  },
+          "N/A": { "display": false, "infringement": false }
+        },
+        "localtypes": {
+          "DZ":    { "display": true,  "infringement": true  },
+          "GLIDER":{ "display": false, "infringement": false },
+          "GVS":   { "display": false, "infringement": false },
+          "HIRTA": { "display": false, "infringement": false },
+          "ILS":   { "display": false, "infringement": false },
+          "LASER": { "display": false, "infringement": false },
+          "MATZ":  { "display": true,  "infringement": true  },
+          "N/A":   { "display": true,  "infringement": true  },
+          "NOATZ": { "display": true,  "infringement": true  },
+          "RMZ":   { "display": true,  "infringement": true  },
+          "TMZ":   { "display": true,  "infringement": true  },
+          "UL":    { "display": false, "infringement": false }
+        }
+      }
+    }
+  },
+  "systemSettings": {
+    "minDate": "2024-01-01",
+    "validFileTypes": [
+      ".igc",
+      ".xctsk",
+      ".txt"
+    ],
+    "localDbName": "xcPlanAlyze",
+    "localStoreName": "exernalData",
+    "batchSize": 100
+  },
+  "terrain": {
+    "terrariumUrl": "https://elevation-data-proxy.richard-meek64.workers.dev/terrarium/{z}/{x}/{y}.png"
+  },
+  "map": {
+    "initialView": {
+      "lat": 54.5,
+      "lon": -2.06,
+      "zoom": 6
+    },
+    "sources": [
+      {
+        "id": "carto_voyager",
+        "label": "CartoDB (Detailed)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        "options": {
+          "attribution": "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, &copy; OpenStreetMap contributors, and the GIS User Community",
+          "maxZoom": 19
+        }
+      },
+      {
+        "id": "osm",
+        "label": "OpenStreetMap",
+        "url": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "options": {
+          "attribution": "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+        }
+      },
+      {
+        "id": "opentopo",
+        "label": "Terrain (OpenTopoMap)",
+        "url": "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+        "options": {
+          "maxZoom": 17,
+          "attribution": "Map data: &copy; <a href='https://opentopomap.org'>OpenTopoMap</a>, &copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>"
+        }
+      },
+      {
+        "id": "clean_landmass",
+        "label": "Landmass Only",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        "options": {
+          "attribution": "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+          "maxZoom": 16
+        }
+      },
+      {
+        "id": "esri_satellite",
+        "label": "Satellite",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        "options": {
+          "attribution": "Tiles &copy; Esri &mdash; Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP",
+          "maxZoom": 19
+        }
+      }
+    ]
+  },
+  "regions": {
+    "UK": {
+      "label": "United Kingdom",
+      "season": {
+        "flyingDay": {
+          "byMonth": [
+            {
+              "month": "Jan",
+              "start": "11:30",
+              "duration": 4.5
+            },
+            {
+              "month": "Feb",
+              "start": "11:30",
+              "duration": 5.25
+            },
+            {
+              "month": "Mar",
+              "start": "11:15",
+              "duration": 6.0
+            },
+            {
+              "month": "Apr",
+              "start": "11:00",
+              "duration": 6.75
+            },
+            {
+              "month": "May",
+              "start": "10:45",
+              "duration": 7.75
+            },
+            {
+              "month": "Jun",
+              "start": "10:30",
+              "duration": 9.25
+            },
+            {
+              "month": "Jul",
+              "start": "10:30",
+              "duration": 9.25
+            },
+            {
+              "month": "Aug",
+              "start": "10:30",
+              "duration": 9.0
+            },
+            {
+              "month": "Sep",
+              "start": "11:00",
+              "duration": 8.0
+            },
+            {
+              "month": "Oct",
+              "start": "11:30",
+              "duration": 6.0
+            },
+            {
+              "month": "Nov",
+              "start": "11:30",
+              "duration": 5.0
+            },
+            {
+              "month": "Dec",
+              "start": "11:30",
+              "duration": 4.0
+            }
+          ]
+        }
+      }
+    },
+    "BR": {
+      "label": "Brazil",
+      "season": {
+        "flyingDay": {
+          "byMonth": [
+            {
+              "month": "Jan",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Feb",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Mar",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Apr",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "May",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Jun",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Jul",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Aug",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Sep",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Oct",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Nov",
+              "start": "06:00",
+              "duration": 12
+            },
+            {
+              "month": "Dec",
+              "start": "06:00",
+              "duration": 12
+            }
+          ]
+        }
+      }
+    }
+  },
+  "weather": {
+    "forecastModels": [
+      {
+        "id": "gfs_seamless",
+        "label": "GFS"
+      },
+      {
+        "id": "ukmo_seamless",
+        "label": "UKV"
+      },
+      {
+        "id": "best_match",
+        "label": "Best Match"
+      },
+      {
+        "id": "icon_seamless",
+        "label": "DWD-ICON"
+      }
+    ],
+    "pressureLevels": [
+      {
+        "id": "Average",
+        "label": "Average",
+        "isDefault": true,
+        "includeInAverage": false
+      },
+      {
+        "id": "700",
+        "label": "700mb",
+        "isDefault": false,
+        "includeInAverage": false
+      },
+      {
+        "id": "750",
+        "label": "750mb",
+        "isDefault": false,
+        "includeInAverage": false
+      },
+      {
+        "id": "800",
+        "label": "800mb",
+        "isDefault": false,
+        "includeInAverage": false
+      },
+      {
+        "id": "850",
+        "label": "850mb",
+        "isDefault": false,
+        "includeInAverage": true
+      },
+      {
+        "id": "900",
+        "label": "900mb",
+        "isDefault": false,
+        "includeInAverage": false
+      },
+      {
+        "id": "925",
+        "label": "925mb",
+        "isDefault": false,
+        "includeInAverage": false
+      },
+      {
+        "id": "950",
+        "label": "950mb",
+        "isDefault": false,
+        "includeInAverage": true
+      },
+      {
+        "id": "1000",
+        "label": "1000mb",
+        "isDefault": false,
+        "includeInAverage": false
+      }
+    ]
+  },
+  "rasp": {
+    "defaultRepository": "cdn19",
+    "defaultResolution": "UK2",
+    "cycleResolutions": [
+      "UK2",
+      "UK4",
+      "UK12",
+      "UKS1",
+      "UKN1",
+      "UKGM",
+      "UKGW1"
+    ],
+    "todayOnlyResolutions": [
+      "UKS1",
+      "UKN1",
+      "UKGM",
+      "UKGW1"
+    ],
+    "bounds": {
+      "UK12": [
+        [
+          48.83,
+          -11.6
+        ],
+        [
+          59.75,
+          3.26
+        ]
+      ],
+      "UK4": [
+        [
+          49.4,
+          -11
+        ],
+        [
+          59.6,
+          2.78
+        ]
+      ],
+      "UK2": [
+        [
+          49.44,
+          -10.72
+        ],
+        [
+          59.35,
+          2.78
+        ]
+      ],
+      "UKGW1": [
+        [
+          51.57,
+          -4.71
+        ],
+        [
+          53.43,
+          -2.61
+        ]
+      ],
+      "UKGM": [
+        [
+          54.9,
+          -6.7
+        ],
+        [
+          58.95,
+          -0.78
+        ]
+      ],
+      "UKS1": [
+        [
+          50.50,
+          -2.96
+        ],
+        [
+          53.92,
+          1.85
+        ]
+      ],
+      "UKN1": [
+        [
+          52.77,
+          -4.39
+        ],
+        [
+          56.085,
+          0.44
+        ]
+      ]
+    },
+    "hitPolygons": {
+      "UKS1": [
+        [53.54296, -2.86983],
+        [53.72759, -0.78964],
+        [53.87095,  1.28609],
+        [52.34278,  1.57001],
+        [50.81461,  1.85394],
+        [50.65660, -0.14900],
+        [50.49858, -2.15195],
+        [52.02077, -2.51089]
+      ],
+      "UKGM": [
+        [58.22860, -6.69754],
+        [58.58904, -4.65237],
+        [58.94948, -2.60719],
+        [57.29649, -1.72108],
+        [55.64350, -0.83496],
+        [55.31420, -2.71208],
+        [54.98490, -4.58920],
+        [56.60675, -5.64337]
+      ],
+      "UKGW1": [
+        [53.43000, -4.71000],
+        [53.42954, -3.77636],
+        [53.42907, -2.84271],
+        [52.49532, -2.62161],
+        [51.56939, -2.64496],
+        [51.56969, -3.67748],
+        [51.57000, -4.71000],
+        [52.50000, -4.71000]
+      ],
+      "UKN1": [
+        [55.05950, -4.16588],
+        [55.33357, -2.60290],
+        [55.60764, -1.03992],
+        [54.70262, -0.40649],
+        [53.79761,  0.22694],
+        [53.66610, -1.36763],
+        [53.53459, -2.96219],
+        [54.29704, -3.56403]
+      ]
+    },
+    "cropSettings": {
+      "date": {
+        "l": 717,
+        "t": 71,
+        "w": 276,
+        "h": 35
+      },
+      "time": {
+        "l": 468,
+        "t": 71,
+        "w": 244,
+        "h": 30
+      },
+      "forecast": {
+        "l": 998,
+        "t": 71,
+        "w": 215,
+        "h": 30
+      },
+      "name": {
+        "l": 435,
+        "t": 28,
+        "w": 730,
+        "h": 40
+      }
+    },
+    "overlays": {
+      "RES": {
+        "label": "UK2",
+        "desc": "Forecast Resolution",
+        "pinned": true,
+        "position": 0,
+        "fixed": true,
+        "action": "CYCLERES"
+      },
+      "REP": {
+        "label": "19",
+        "desc": "Repository",
+        "pinned": true,
+        "position": 1,
+        "fixed": true,
+        "action": "FLIPREP"
+      },
+      "Z": {
+        "label": "Z",
+        "desc": "RASP Stars",
+        "file": "stars",
+        "pinned": true,
+        "position": 2
+      },
+      "S": {
+        "label": "S",
+        "desc": "Surface Wind 10m",
+        "file": "sfcwind",
+        "pinned": true,
+        "position": 3
+      },
+      "W": {
+        "label": "W",
+        "desc": "Boundary Layer Average Wind",
+        "file": "blwind",
+        "pinned": true,
+        "position": 4
+      },
+      "N": {
+        "label": "N",
+        "desc": "Normalised Surface Solar Radiation",
+        "file": "sfcsunpct",
+        "pinned": true,
+        "position": 5
+      },
+      "B": {
+        "label": "B",
+        "desc": "Convergence",
+        "file": "wblmaxmin",
+        "pinned": true,
+        "position": 6
+      },
+      " ": {
+        "label": " ",
+        "desc": "no overlay",
+        "file": "none",
+        "pinned": true,
+        "position": 7,
+        "fixed": true
+      },
+      "...": {
+        "label": "...",
+        "desc": "more layers",
+        "file": "none",
+        "pinned": true,
+        "position": 8,
+        "fixed": true
+      },
+      "C": {
+        "label": "C",
+        "desc": "Cumulus Cloudbase",
+        "file": "zsfclclmask",
+        "pinned": false,
+        "position": 9
+      },
+      "R": {
+        "label": "R",
+        "desc": "Rain",
+        "file": "rain1",
+        "pinned": false,
+        "position": 10
+      },
+      "T": {
+        "label": "T",
+        "desc": "Thermal Strength",
+        "file": "wstar",
+        "pinned": false,
+        "position": 11
+      },
+      "H": {
+        "label": "H",
+        "desc": "Glider Thermalling Height",
+        "file": "hglider",
+        "pinned": false,
+        "position": 12
+      },
+      "O": {
+        "label": "O",
+        "desc": "OD Cloudbase",
+        "file": "zblclmask",
+        "pinned": false,
+        "position": 13
+      },
+      "WT": {
+        "label": "WT",
+        "desc": "Wind at BL Top",
+        "file": "bltopwind",
+        "pinned": false,
+        "position": 14
+      },
+      "WS": {
+        "label": "WS",
+        "desc": "BL Wind Shear",
+        "file": "blwindshear",
+        "pinned": false,
+        "position": 15
+      },
+      "CP": {
+        "label": "CP",
+        "desc": "Cu Potential",
+        "file": "zsfclcldif",
+        "pinned": false,
+        "position": 16
+      },
+      "CB": {
+        "label": "CB",
+        "desc": "Cu Cloudbase (Sfc.LCL) MSL",
+        "file": "zsfclcl",
+        "pinned": false,
+        "position": 17
+      },
+      "OP": {
+        "label": "OP",
+        "desc": "OD Potential",
+        "file": "zblcldif",
+        "pinned": false,
+        "position": 18
+      },
+      "OB": {
+        "label": "OB",
+        "desc": "OD Cloudbase (BL CL) MSL",
+        "file": "zblcl",
+        "pinned": false,
+        "position": 19
+      },
+      "BW": {
+        "label": "BW",
+        "desc": "BL Cld-Base if CloudWater predicted",
+        "file": "blcwbase",
+        "pinned": false,
+        "position": 20
+      },
+      "BC": {
+        "label": "BC",
+        "desc": "BL Cloud Cover",
+        "file": "blcloudpct",
+        "pinned": false,
+        "position": 21
+      },
+      "CA": {
+        "label": "CA",
+        "desc": "CAPE",
+        "file": "cape",
+        "pinned": false,
+        "position": 22
+      },
+      "IW": {
+        "label": "IW",
+        "desc": "BL Integrated Cloud Water",
+        "file": "blicw",
+        "pinned": false,
+        "position": 23
+      },
+      "VX": {
+        "label": "VX",
+        "desc": "Vertical Velocity at 1000mb",
+        "file": "press1000",
+        "pinned": false,
+        "position": 24
+      },
+      "V9": {
+        "label": "V9",
+        "desc": "Vertical Velocity at 950mb",
+        "file": "press950",
+        "pinned": false,
+        "position": 25
+      },
+      "V8": {
+        "label": "V8",
+        "desc": "Vertical Velocity at 850mb",
+        "file": "press850",
+        "pinned": false,
+        "position": 26
+      },
+      "V7": {
+        "label": "V7",
+        "desc": "Vertical Velocity at 700mb",
+        "file": "press700",
+        "pinned": false,
+        "position": 27
+      },
+      "V5": {
+        "label": "V5",
+        "desc": "Vertical Velocity at 500mb",
+        "file": "press500",
+        "pinned": false,
+        "position": 28
+      },
+      "TB": {
+        "label": "TB",
+        "desc": "Thermal Updraft Velocity & B/S Ratio",
+        "file": "wstar_bsratio",
+        "pinned": false,
+        "position": 29
+      },
+      "BS": {
+        "label": "BS",
+        "desc": "Buoyancy/Shear Ratio",
+        "file": "bsratio",
+        "pinned": false,
+        "position": 30
+      },
+      "HC": {
+        "label": "HC",
+        "desc": "Ht of Critical Updraft Strength (175fpm)",
+        "file": "experimental1",
+        "pinned": false,
+        "position": 31
+      },
+      "DC": {
+        "label": "DC",
+        "desc": "Depth of Critical Updraft Strength (AGL Hcrit)",
+        "file": "dwcrit",
+        "pinned": false,
+        "position": 32
+      },
+      "BT": {
+        "label": "BT",
+        "desc": "BL Top",
+        "file": "hbl",
+        "pinned": false,
+        "position": 33
+      },
+      "BD": {
+        "label": "BD",
+        "desc": "BL Depth",
+        "file": "dbl",
+        "pinned": false,
+        "position": 34
+      },
+      "HU": {
+        "label": "HU",
+        "desc": "Thermal Height Uncertainty",
+        "file": "bltopvariab",
+        "pinned": false,
+        "position": 35
+      },
+      "HS": {
+        "label": "HS",
+        "desc": "Ht of Critical Updraft Strength (225fpm)",
+        "file": "hwcrit",
+        "pinned": false,
+        "position": 36
+      },
+      "HW": {
+        "label": "HW",
+        "desc": "MSL Height of max/min Wbl",
+        "file": "zwblmaxmin",
+        "pinned": false,
+        "position": 37
+      },
+      "SH": {
+        "label": "SH",
+        "desc": "Surface Heating",
+        "file": "sfcshf",
+        "pinned": false,
+        "position": 38
+      },
+      "ST": {
+        "label": "ST",
+        "desc": "Sfc. Temperature",
+        "file": "sfctemp",
+        "pinned": false,
+        "position": 39
+      },
+      "SD": {
+        "label": "SD",
+        "desc": "Sfc. Dew Point",
+        "file": "sfcdewpt",
+        "pinned": false,
+        "position": 40
+      },
+      "PR": {
+        "label": "PR",
+        "desc": "MSL Pressure",
+        "file": "mslpress",
+        "pinned": false,
+        "position": 41
+      },
+      "S2": {
+        "label": "S2",
+        "desc": "Sfc. Wind (2m)",
+        "file": "sfcwind0",
+        "pinned": false,
+        "position": 42
+      }
+    }
+  },
+  "urls": {
+    "forecastApi": "https://api.open-meteo.com/v1/forecast",
+    "historicalApi": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+    "trainStations": "https://raw.githubusercontent.com/yorkirich/UK-Train-Stations-with-Usage/refs/heads/main/stations_with_traffic.json",
+    "coastline": "https://raw.githubusercontent.com/yorkirich/UK-Coastline/refs/heads/main/UK%20Mainland%20Coastline.geojson",
+    "airspaceMirror": "https://raw.githubusercontent.com/yorkirich/Mirror-of-XContest-UK-Airspace-NOTAMs/refs/heads/main",
+    "siteData": "https://raw.githubusercontent.com/yorkirich/Paragliding-Sites/main/Worldwide%20Paragliding%20Sites.yaml",
+    "raspArchiveBase": "https://rasp-uk-archive.img-store.org/Archive"
+  },
+  "features": {
+    "showSitesButton": true,
+    "showSettingsButton": true,
+    "showAirspaceButton": true,
+    "showTaskButton": true,
+    "planDialog": {
+      "title": "PLAN ROUTE",
+      "showSiteSelector": true,
+      "showForecastModel": true,
+      "showDownwindButton": true,
+      "showDistanceSelector": true,
+      "showTriangleButton": true
+    }
+  }
+}
